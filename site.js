@@ -7,6 +7,24 @@
 (function () {
   var head = document.getElementById('siteHead');
   if (!head) return;
+  /* Mobile hamburger: button only shows on small screens (CSS).
+     Menu is hidden on mobile only when this script ran (js-menu),
+     so without JS the links simply wrap as before. */
+  var nav = head.querySelector('.menu-pill');
+  if (nav) {
+    var btn = document.createElement('button');
+    btn.className = 'menu-btn';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', 'Menu');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span></span><span></span><span></span>';
+    nav.parentNode.insertBefore(btn, nav);
+    head.classList.add('js-menu');
+    btn.addEventListener('click', function () {
+      var open = head.classList.toggle('menu-open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
   var HIDE_AFTER = 420;  /* px from top before hiding is allowed */
   var SHOW_BEFORE = 240; /* px from top where it always shows again */
   var DOWN_NEED = 30;    /* sustained downward px needed to hide */
