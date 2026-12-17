@@ -332,3 +332,5 @@ footer a:hover{color:var(--yellow)}
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .card:hover,.cat-tile:hover,.trust:hover,.cta:hover,.card:hover img,.card:hover .card-title,.card:hover .price,.card:hover .badge{transform:none}
 }
+
+.all-products-cta{text-align:center;margin:26px 0 8px}
