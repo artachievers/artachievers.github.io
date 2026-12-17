@@ -313,12 +313,15 @@ footer a:hover{color:var(--yellow)}
   color:#cdeefb;text-align:center}
 
 @media(max-width:720px){
-  .sky-bar{padding:6px 16px;font-size:12.5px}
+  .sky-bar{padding:4px 12px;font-size:11.5px;gap:8px}
   .sky-note{display:none}
-  .sky-shop{margin-left:auto}
-  .cardboard-bar{padding:12px 16px 28px;gap:12px}
-  .logo-art{font-size:27px}.logo-ach{font-size:15px}
-  .menu-pill{margin-left:0;border-radius:22px}
+  .sky-shop{margin-left:auto;padding:1px 10px;border-width:1.5px}
+  .cardboard-bar{padding:8px 12px 18px;gap:8px}
+  .site-head .logo-badge{padding:4px 11px 5px;border-radius:6px 14px 8px 16px}
+  .site-head .logo-art{font-size:21px}.site-head .logo-ach{font-size:11.5px}
+  .menu-pill{margin-left:0;border-radius:18px;padding:4px;gap:2px;max-width:100%}
+  .menu-pill a{font-size:12px;padding:4px 8px}
+  .menu-pill .shopbtn{font-size:12.5px}
   .welcome-inner{padding:38px 20px 22px}
   .welcome-art{min-height:270px}
   main{padding:26px 18px 56px}
