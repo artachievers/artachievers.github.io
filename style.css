@@ -361,3 +361,17 @@ footer::before{display:none}
 .contact-form label{font-weight:800;display:flex;flex-direction:column;gap:6px}
 .contact-form .news-note{color:var(--muted)}
 .socials-dark{margin-top:20px}
+
+.welcome-actions{justify-content:center}
+.float-road{position:absolute;left:-2%;bottom:-16px;width:62%;height:44px;z-index:3;
+  background:linear-gradient(180deg,#4a6b84,#2c465e);
+  border:3px solid var(--ink);border-radius:8px 40px 40px 8px;
+  transform:perspective(320px) rotateX(58deg) rotateZ(-3deg);transform-origin:top center;
+  box-shadow:0 22px 18px rgba(23,50,74,.35);overflow:hidden}
+.float-road span{position:absolute;left:0;right:0;top:50%;height:7px;margin-top:-3px;
+  background:repeating-linear-gradient(90deg,#ffd93c 0 34px,transparent 34px 62px);
+  animation:roadmove .7s linear infinite}
+@keyframes roadmove{to{background-position-x:-62px}}
+.toy-car{bottom:14px;animation:drivey 3.2s ease-in-out infinite}
+@keyframes drivey{0%,100%{transform:translate(0,0) rotate(-1deg)}50%{transform:translate(16px,-5px) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.float-road span,.toy-car{animation:none!important}}
