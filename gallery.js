@@ -1,0 +1,1 @@
+document.querySelectorAll('.thumb').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('mainImg');if(m){m.src=b.dataset.src;}document.querySelectorAll('.thumb').forEach(function(x){x.classList.remove('active')});b.classList.add('active');});});
