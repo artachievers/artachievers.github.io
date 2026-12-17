@@ -1,14 +1,36 @@
-/* Art Achievers v5 — header slides away once you scroll into the page,
-   comes back when you scroll up. Passive + rAF-throttled for smooth scroll. */
+/* Art Achievers v5 — header board fades away once you scroll into the
+   page, comes back when you scroll up. Logo stays pinned (CSS).
+   Anti-blink: the hidden state changes no layout height (CSS), and
+   this script uses separate hide/show thresholds plus accumulated
+   scroll distance, so small jitter can never flip it back and forth.
+   Passive + rAF-throttled for smooth scroll. */
 (function () {
   var head = document.getElementById('siteHead');
   if (!head) return;
+  var HIDE_AFTER = 420;  /* px from top before hiding is allowed */
+  var SHOW_BEFORE = 240; /* px from top where it always shows again */
+  var DOWN_NEED = 30;    /* sustained downward px needed to hide */
+  var UP_NEED = 60;      /* sustained upward px needed to show */
   var lastY = window.scrollY || 0, ticking = false;
+  var hidden = false, acc = 0;
+  function setHidden(next) {
+    if (next === hidden) return;
+    hidden = next;
+    acc = 0;
+    head.classList.toggle('head-hidden', hidden);
+  }
   function update() {
+    ticking = false;
     var y = window.scrollY || 0;
-    if (y > 340 && y > lastY + 4) head.classList.add('head-hidden');
-    else if (y < lastY - 4 || y <= 340) head.classList.remove('head-hidden');
-    lastY = y; ticking = false;
+    var dy = y - lastY;
+    lastY = y;
+    if (y <= SHOW_BEFORE) { setHidden(false); acc = 0; return; }
+    if (dy === 0) return;
+    /* accumulate only in one direction; reversing resets the count */
+    if ((dy > 0) !== (acc > 0)) acc = 0;
+    acc += dy;
+    if (!hidden && y > HIDE_AFTER && acc >= DOWN_NEED) setHidden(true);
+    else if (hidden && acc <= -UP_NEED) setHidden(false);
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
