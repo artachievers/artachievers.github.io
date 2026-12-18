@@ -54,3 +54,33 @@
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
   }, { passive: true });
 })();
+
+/* Sticky shop bar: on product pages, once the main
+   Get it on Ballwool button scrolls out of view, a small
+   floating bar with the price and the same button appears. */
+(function () {
+  var cta = document.querySelector('.detail .info .cta');
+  if (!cta || !('IntersectionObserver' in window)) return;
+  var priceEl = document.querySelector('.detail .info .price');
+  var price = priceEl ? priceEl.textContent.split('\u00b7')[0].trim() : '';
+  var titleEl = document.querySelector('.detail .info h1');
+  var bar = document.createElement('div');
+  bar.className = 'sticky-shop';
+  var text = document.createElement('span');
+  text.className = 'ss-text';
+  if (price) { var b = document.createElement('b'); b.textContent = price; text.appendChild(b); }
+  if (titleEl) text.appendChild(document.createTextNode((price ? '  ' : '') + titleEl.textContent.trim()));
+  var link = document.createElement('a');
+  link.className = 'cta';
+  link.href = cta.href;
+  link.rel = 'noopener';
+  link.textContent = cta.textContent.trim();
+  bar.appendChild(text);
+  bar.appendChild(link);
+  document.body.appendChild(bar);
+  document.body.classList.add('has-sticky-shop');
+  new IntersectionObserver(function (entries) {
+    var e = entries[0];
+    bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
+  }).observe(cta);
+})();
