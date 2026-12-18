@@ -54,7 +54,6 @@
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
   }, { passive: true });
 })();
-
 /* Sticky shop bar: on product pages, once the main
    Get it on Ballwool button scrolls out of view, a small
    floating bar with the price and the same button appears. */
