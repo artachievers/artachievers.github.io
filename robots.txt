@@ -1,2 +1,8 @@
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
 User-agent: *
 Disallow: /
