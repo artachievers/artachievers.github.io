@@ -20,7 +20,7 @@
 <link rel="preload" as="image" href="maker-bg-lion.jpg">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Pretend Drivers License Maker for Kids","url":"https://artachievers.com/pretend-drivers-license-maker","applicationCategory":"DesignApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online pretend play driver licence card maker for kids. Choose a design, edit the fields, add a photo and download the card to print at home."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this pretend drivers license maker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick a design, edit the fields, add a photo and download the front and back of the card free, with no sign up and no email needed."}},{"@type":"Question","name":"What size is the card when printed?","acceptedAnswer":{"@type":"Answer","text":"The download is made for a card size of 8.6 by 5.4 centimetres, about the size of a bank card, so it fits in a pretend wallet or a toy car glove box."}},{"@type":"Question","name":"Is my child's photo uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The photo stays in your own browser and is never sent to a server. Closing the page removes it."}},{"@type":"Question","name":"Can I move the photo and change the text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag the photo inside the frame, use the zoom slider, pick a text color, adjust the font size, and drag the text block or use the arrow buttons to set its position. The download looks exactly like the card on screen."}},{"@type":"Question","name":"Is this a real driving licence?","acceptedAnswer":{"@type":"Answer","text":"No. Every card is a cartoon pretend play design for children, clearly marked pretend play, not a real license. It is a toy for dressing up and dramatic play only."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this pretend drivers license maker free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick a design, edit the fields, add a photo and download the front and back of the card free, with no sign up and no email needed."}},{"@type":"Question","name":"What size is the card when printed?","acceptedAnswer":{"@type":"Answer","text":"The download is made for a card size of 8.6 by 5.4 centimetres, about the size of a bank card, so it fits in a pretend wallet or a toy car glove box."}},{"@type":"Question","name":"Is my child's photo uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The photo stays in your own browser and is never sent to a server. Closing the page removes it."}},{"@type":"Question","name":"Can I move the photo and change the text?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag the photo inside the frame, use the zoom slider, pick a text color, adjust the font size, drag any single field to move just that field, or drag the whole text block and use the arrow buttons to set its position. The download looks exactly like the card on screen."}},{"@type":"Question","name":"Is this a real driving licence?","acceptedAnswer":{"@type":"Answer","text":"No. Every card is a cartoon pretend play design for children, clearly marked pretend play, not a real license. It is a toy for dressing up and dramatic play only."}}]}</script>
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account','2878860');</script>
 <style>
@@ -28,7 +28,7 @@
 .maker-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:28px;align-items:start}
 @media(max-width:900px){.maker-grid{grid-template-columns:1fr}}
 .card-stage{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:18px;box-shadow:6px 6px 0 var(--sky)}
-.card-stage canvas{width:100%;height:auto;display:block;border-radius:14px;touch-action:pan-y}
+.card-stage canvas{width:100%;height:auto;display:block;border-radius:14px;touch-action:none;cursor:move}
 .side-tabs{display:flex;gap:10px;margin:0 0 14px}
 .side-tabs button{flex:1;font-family:var(--display);font-size:17px;font-weight:700;padding:10px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 .side-tabs button.on{background:var(--yellow)}
@@ -42,17 +42,31 @@
 .f-grid label{font-weight:800;font-size:13.5px;color:var(--ink);display:flex;flex-direction:column;gap:5px}
 .f-grid input{font:inherit;font-weight:700;padding:10px 12px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
 .f-wide{grid-column:1/-1}
+.field-item{display:flex;gap:6px;align-items:flex-end}
+.field-item label{flex:1;min-width:0}
+.field-del{flex:none;width:34px;height:42px;border:2.5px solid var(--ink);border-radius:12px;background:#ffe3e3;color:var(--red-deep);font-size:19px;font-weight:900;cursor:pointer;line-height:1}
+.field-del:hover{background:var(--red);color:#fff}
+.add-field{margin:14px 0 4px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:0 14px}
+.add-field label{font-weight:800;font-size:13.5px;color:var(--ink);display:block;margin:12px 0 6px}
+.add-field input{font:inherit;font-weight:700;padding:10px 12px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.add-field .add-btn{margin-top:14px;font-family:var(--display);font-size:16px;font-weight:700;padding:10px 20px;border:2.5px solid var(--ink);border-radius:999px;background:var(--teal);color:#fff;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.add-field .restore-btn{margin:14px 0 0 8px;font-family:var(--display);font-size:15px;font-weight:700;padding:10px 16px;border:2.5px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
 .photo-btn{display:block;text-align:center;font-family:var(--display);font-size:17px;font-weight:700;padding:12px;border:3px dashed var(--ink);border-radius:16px;background:var(--sky-soft);color:var(--ink);cursor:pointer;margin:14px 0 4px}
 .privacy-note{font-size:13.5px;font-weight:700;color:var(--muted);margin:6px 0 0}
 .card-stage canvas.has-photo{cursor:grab;touch-action:none}
 .card-stage canvas.dragging{cursor:grabbing}
-.photo-adjust{margin:14px 0 4px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px}
+.photo-adjust{margin:14px 0 4px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:0 14px}
+.fold summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-family:var(--display);font-size:18px;font-weight:700;color:var(--ink);padding:14px 2px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary:hover{color:var(--red-deep)}
+.fold-icon{flex:none;width:32px;height:32px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;line-height:1;transition:transform .2s}
+.fold[open] .fold-icon{transform:rotate(45deg)}
+.fold-body{padding:0 0 14px}
 .photo-adjust[hidden]{display:none}
 .photo-adjust label{font-weight:800;font-size:13.5px;color:var(--ink);display:block;margin-bottom:6px}
 .photo-adjust input[type=range]{width:100%;accent-color:var(--red);height:32px;cursor:pointer}
 .photo-adjust .zoom-row{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink)}
-.text-style{margin:14px 0 4px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px}
-.text-style h3{margin:0 0 10px;font-size:18px}
+.text-style{margin:14px 0 4px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:0 14px}
 .text-style label{font-weight:800;font-size:13.5px;color:var(--ink);display:block;margin:12px 0 6px}
 .text-style input[type=range]{width:100%;accent-color:var(--red);height:32px;cursor:pointer}
 .text-style input[type=color]{width:64px;height:42px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;padding:3px}
@@ -63,11 +77,12 @@
 .pos-row button{font-family:var(--display);font-size:17px;font-weight:700;min-width:48px;padding:8px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
 .card-stage canvas.text-drag{cursor:move;touch-action:none}
 .photo-adjust button{margin-top:8px;font-family:var(--display);font-size:15px;font-weight:700;padding:8px 16px;border:2.5px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
-.designs{margin:34px 0 6px}
-.design-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.designs{margin:20px 0 2px}
+.designs h2{margin:0 0 12px;font-size:24px;padding-bottom:9px}
+.design-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
 .design-btn{padding:0;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-align:center}
 .design-btn img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;display:block}
-.design-btn span{display:block;font-family:var(--display);font-weight:700;font-size:15px;color:var(--ink);padding:7px 4px}
+.design-btn span{display:block;font-family:var(--display);font-weight:700;font-size:13px;color:var(--ink);padding:5px 3px}
 .design-btn.on{border-color:var(--red);box-shadow:4px 4px 0 var(--red)}
 .maker-text{max-width:850px;margin:auto;padding:10px 28px 60px}
 </style></head><body>
@@ -84,22 +99,42 @@
 <div class="card-stage">
 <div class="side-tabs"><button id="tabFront" class="on" type="button">Front of card</button><button id="tabBack" type="button">Back of card</button></div>
 <canvas id="cardCanvas" width="2032" height="1276" aria-label="Pretend driver licence card preview"></canvas>
+<section class="designs">
+<h2>Pick a design</h2>
+<div class="design-row" id="designRow"></div>
+</section>
 <div class="dl-row"><button id="dlFront" type="button">Download front PNG</button><button id="dlBack" class="alt" type="button">Download back PNG</button></div>
 </div>
 <div class="edit-panel">
 <h2>Edit the card</h2>
 <p class="privacy-note" style="margin-bottom:14px">Every field is editable. Type and watch the card change.</p>
 <div class="f-grid" id="fields"></div>
+<details class="add-field fold" id="addFieldBox">
+<summary>Add a new field <span class="fold-icon" aria-hidden="true">+</span></summary>
+<div class="fold-body">
+<label for="newFieldLabel">Field name</label>
+<input id="newFieldLabel" maxlength="24" placeholder="e.g. School">
+<label for="newFieldValue">Text on card</label>
+<input id="newFieldValue" maxlength="40" placeholder="e.g. Fun School">
+<button class="add-btn" id="addFieldBtn" type="button">Add field to card</button>
+<button class="restore-btn" id="restoreFields" type="button">Restore deleted fields</button>
+<p class="privacy-note">Use the x button beside any field to remove it from the card. New fields can be dragged on the card like the others.</p>
+</div>
+</details>
 <label class="photo-btn" for="photoInput">Add your photo</label>
 <input id="photoInput" type="file" accept="image/*" hidden>
-<div class="photo-adjust" id="photoAdjust" hidden>
+<details class="photo-adjust fold" id="photoAdjust" hidden>
+<summary>Photo zoom and position <span class="fold-icon" aria-hidden="true">+</span></summary>
+<div class="fold-body">
 <label for="photoZoom">Photo zoom</label>
 <div class="zoom-row"><span aria-hidden="true">-</span><input id="photoZoom" type="range" min="100" max="300" value="100" step="1" aria-label="Photo zoom"><span aria-hidden="true">+</span></div>
 <p class="privacy-note">Drag the photo on the card to move it left, right, up or down.</p>
 <button id="photoReset" type="button">Reset photo position</button>
 </div>
-<div class="text-style">
-<h3>Text style</h3>
+</details>
+<details class="text-style fold" id="textStyle">
+<summary>Text style <span class="fold-icon" aria-hidden="true">+</span></summary>
+<div class="fold-body">
 <label>Text color</label>
 <div class="color-row" id="colorRow">
 <input id="textColor" type="color" value="#181e40" aria-label="Text color">
@@ -114,19 +149,16 @@
 <button type="button" data-move="0,16" aria-label="Move text down">&#8595;</button>
 <button type="button" id="textReset">Reset</button>
 </div>
-<p class="privacy-note">You can also drag the text on the card to move it.</p>
+<p class="privacy-note">Drag any single field on the card to move just that field, or drag empty space on the card to move all the text together.</p>
 </div>
+</details>
 <p class="privacy-note">Your photo stays in your browser. It is never uploaded.</p>
 </div>
 </div>
-<section class="designs">
-<h2>Pick a design</h2>
-<div class="design-row" id="designRow"></div>
-</section>
 </main>
 <section class="maker-text">
 <h2>How does the pretend license maker work?</h2>
-<p>Choose one of the cartoon designs, then fill in the eleven fields: first name, last name, date of birth, age, eye color, hair color, address, ID number, favourite animal, top speed and vehicle. Add a photo of your little driver, drag it inside the frame and use the zoom slider until the face sits just right, flip the card to see the driving rules on the back, and download both sides as PNG files. Print them at 8.6 by 5.4 centimetres, glue front and back together or slip them into a clear card holder, and the pretend town has a new licensed toy car driver.</p>
+<p>Choose one of the cartoon designs, then fill in the eleven fields: first name, last name, date of birth, age, eye color, hair color, address, ID number, favourite animal, top speed and vehicle. Add your own extra fields or remove any field you do not need, add a photo of your little driver, drag it inside the frame and use the zoom slider until the face sits just right, flip the card to see the driving rules on the back, and download both sides as PNG files. Print them at 8.6 by 5.4 centimetres, glue front and back together or slip them into a clear card holder, and the pretend town has a new licensed toy car driver.</p>
 <p>Every design is a bright cartoon made for children, with animals, toy cars and rainbows, and the back of every card is clearly marked pretend play, not a real license. This is a dressing up toy for dramatic play, birthday parties and classroom pretend corners, never an official document.</p>
 <h2>What else can my child drive with this card?</h2>
 <p>Pair the card with our <a href="pretend-drivers-license-printable">pretend drivers license printable</a> templates for every state and country, read <a href="what-to-put-on-a-kids-pretend-id-card">what to put on a kids pretend ID card</a> for more field ideas, and see <a href="how-to-laminate-printable-cards-at-home">how to laminate printable cards at home</a> so the card survives daily trips around the pretend town. Browse all <a href="kids-driving-license">kids driving license templates</a> when your driver is ready for a whole garage of cards.</p>
@@ -140,7 +172,7 @@
 <h3>Is my child's photo uploaded anywhere?</h3>
 <p>No. The photo stays in your own browser and is never sent to a server. Closing the page removes it.</p>
 <h3>Can I move the photo and change the text?</h3>
-<p>Yes. Drag the photo inside the frame, use the zoom slider to make it bigger or smaller, pick a text color, adjust the font size, and drag the text block or use the arrow buttons to set its position. The download looks exactly like the card on screen.</p>
+<p>Yes. Drag the photo inside the frame, use the zoom slider to make it bigger or smaller, pick a text color, adjust the font size, drag any single field to move just that field, or drag the whole text block and use the arrow buttons to set its position. The download looks exactly like the card on screen.</p>
 <h3>Is this a real driving licence?</h3>
 <p>No. Every card is a cartoon pretend play design for children, clearly marked pretend play, not a real license. It is a toy for dressing up and dramatic play only.</p>
 </section>
@@ -164,9 +196,10 @@ var fields=[
  ['topSpeed','Top Speed','5 mph'],['vehicle','Vehicle','Toy Car'],
  ['address','Address','1 Toy Street, Fun Town']
 ];
-var state={design:0,side:'front',photo:null,photoZoom:1,photoX:0,photoY:0,textColor:'#181e40',fontScale:1,textX:0,textY:0,vals:{}};
+var state={design:0,side:'front',photo:null,photoZoom:1,photoX:0,photoY:0,textColor:'#181e40',fontScale:1,textX:0,textY:0,vals:{},fieldPos:{},active:{},custom:[]};
+var fieldBoxes=[];
 var PHOTO_FRAME={x:66,y:282,w:500,h:658};
-fields.forEach(function(f){state.vals[f[0]]=f[2];});
+fields.forEach(function(f){state.vals[f[0]]=f[2];state.fieldPos[f[0]]={x:0,y:0};state.active[f[0]]=true;});
 var bgCache={};
 function loadBg(i,cb){
  if(bgCache[i]){cb(bgCache[i]);return;}
@@ -230,12 +263,16 @@ function drawFront(img){
  ctx.restore();
  ctx.font='800 52px "Baloo 2",sans-serif';ctx.fillStyle='#0a3e91';ctx.textAlign='center';
  ctx.fillText('YOUR PHOTO',px+pw2/2,py+ph-42);ctx.textAlign='left';
- var left=[['FIRST NAME','firstName'],['LAST NAME','lastName'],['DATE OF BIRTH','dob'],['AGE','age'],['EYE COLOR','eyeColor'],['HAIR COLOR','hairColor']];
- var right=[['ID NUMBER','idNumber'],['FAVOURITE ANIMAL','animal'],['TOP SPEED','topSpeed'],['VEHICLE','vehicle'],['ADDRESS','address']];
+ var left=[['FIRST NAME','firstName'],['LAST NAME','lastName'],['DATE OF BIRTH','dob'],['AGE','age'],['EYE COLOR','eyeColor'],['HAIR COLOR','hairColor']].filter(function(f){return state.active[f[1]];});
+ var right=[['ID NUMBER','idNumber'],['FAVOURITE ANIMAL','animal'],['TOP SPEED','topSpeed'],['VEHICLE','vehicle'],['ADDRESS','address']].filter(function(f){return state.active[f[1]];});
+ state.custom.forEach(function(cf){right.push([cf.label.toUpperCase(),cf.key]);});
  var fs=state.fontScale;
+ fieldBoxes=[];
  [left,right].forEach(function(col,ci){
-   var x=(ci===0?640:1236)+state.textX,y=288+state.textY;
+   var bx=(ci===0?640:1236)+state.textX,by=288+state.textY;
    col.forEach(function(f){
+     var off=state.fieldPos[f[1]]||{x:0,y:0};
+     var x=bx+off.x,y=by+off.y;
      halo(f[0],x,y+32,'800 '+Math.round(32*fs)+'px Nunito,sans-serif','#007684',8);
      var v=String(state.vals[f[1]]||'');
      var words=v.split(' '),lines=[''],li=0;
@@ -245,7 +282,8 @@ function drawFront(img){
        if(ctx.measureText(t).width>540&&lines[li]){li++;lines[li]=wd;}else lines[li]=t;
      });
      lines.slice(0,2).forEach(function(ln,k){halo(ln,x,y+94+k*64,'800 '+Math.round(56*fs)+'px Nunito,sans-serif',state.textColor,10);});
-     y+=lines.length>1?192:132;
+     fieldBoxes.push({key:f[1],x:x-14,y:y-6,w:576,h:lines.length>1?186:128});
+     by+=lines.length>1?192:132;
    });
  });
  halo('just for fun',628,1192,'800 40px Nunito,sans-serif','#0a3e91',9);
@@ -282,7 +320,7 @@ function drawBack(img){
  for(var i=0;i<5;i++)star(520+i*96,1004,40);
  ctx.textAlign='center';
  halo('FAVOURITE ANIMAL',1640,324,'800 42px Nunito,sans-serif','#0a3e91',10);
- halo(String(state.vals.animal||''),1640,816,'800 56px Nunito,sans-serif','#181e40',11);
+ halo(state.active.animal?String(state.vals.animal||''):'',1640,816,'800 56px Nunito,sans-serif','#181e40',11);
  ctx.textAlign='left';
  var bx=44,by=1084,bw=1320,bh=136;
  rr(bx,by,bw,bh,68);ctx.fillStyle='#d32027';ctx.fill();
@@ -300,14 +338,53 @@ function draw(){
  });
 }
 var fieldsEl=document.getElementById('fields');
-fields.forEach(function(f){
+function addFieldItem(key,label,value,wide){
+ var item=document.createElement('div');
+ item.className='field-item'+(wide?' f-wide':'');
+ item.setAttribute('data-field-item',key);
  var lab=document.createElement('label');
- if(f[0]==='address')lab.className='f-wide';
- lab.textContent=f[1];
+ lab.textContent=label;
  var inp=document.createElement('input');
- inp.value=f[2];inp.maxLength=40;inp.setAttribute('aria-label',f[1]);
- inp.addEventListener('input',function(){state.vals[f[0]]=inp.value;draw();});
- lab.appendChild(inp);fieldsEl.appendChild(lab);
+ inp.value=value;inp.maxLength=40;inp.setAttribute('aria-label',label);
+ inp.addEventListener('input',function(){state.vals[key]=inp.value;draw();});
+ lab.appendChild(inp);item.appendChild(lab);
+ var del=document.createElement('button');
+ del.type='button';del.className='field-del';del.textContent='\u00d7';
+ del.setAttribute('data-del',key);
+ del.setAttribute('aria-label','Remove '+label+' field');
+ del.title='Remove this field';
+ del.addEventListener('click',function(){
+   delete state.active[key];
+   state.custom=state.custom.filter(function(cf){return cf.key!==key;});
+   item.remove();draw();
+ });
+ item.appendChild(del);fieldsEl.appendChild(item);
+ return item;
+}
+fields.forEach(function(f){addFieldItem(f[0],f[1],f[2],f[0]==='address');});
+var customCount=0;
+document.getElementById('addFieldBtn').addEventListener('click',function(){
+ var label=document.getElementById('newFieldLabel').value.trim();
+ var value=document.getElementById('newFieldValue').value.trim();
+ if(!label){document.getElementById('newFieldLabel').focus();return;}
+ if(fieldsEl.children.length>=16)return;
+ customCount++;
+ var key='custom'+customCount;
+ state.vals[key]=value;state.fieldPos[key]={x:0,y:0};state.active[key]=true;
+ state.custom.push({key:key,label:label});
+ addFieldItem(key,label,value,false);
+ document.getElementById('newFieldLabel').value='';
+ document.getElementById('newFieldValue').value='';
+ state.side='front';syncTabs();draw();
+});
+document.getElementById('restoreFields').addEventListener('click',function(){
+ fields.forEach(function(f){
+   if(!state.active[f[0]]){
+     state.active[f[0]]=true;
+     addFieldItem(f[0],f[1],state.vals[f[0]],f[0]==='address');
+   }
+ });
+ draw();
 });
 document.getElementById('photoInput').addEventListener('change',function(e){
  var file=e.target.files&&e.target.files[0];if(!file)return;
@@ -336,7 +413,7 @@ canvas.addEventListener('pointerdown',function(e){
  var pt=canvasPoint(e),f=PHOTO_FRAME;
  if(pt.x<f.x||pt.x>f.x+f.w||pt.y<f.y||pt.y>f.y+f.h)return;
  dragPhoto={startX:pt.x,startY:pt.y,photoX:state.photoX,photoY:state.photoY};
- canvas.setPointerCapture(e.pointerId);
+ try{canvas.setPointerCapture(e.pointerId);}catch(err){}
  canvas.classList.add('dragging');
  e.preventDefault();
 });
@@ -382,29 +459,50 @@ document.querySelectorAll('[data-move]').forEach(function(b){
 });
 document.getElementById('textReset').addEventListener('click',function(){
  state.textX=0;state.textY=0;state.fontScale=1;state.textColor='#181e40';
+ Object.keys(state.fieldPos).forEach(function(k){state.fieldPos[k]={x:0,y:0};});
  document.getElementById('fontSize').value=100;
  document.getElementById('textColor').value='#181e40';
  colorRow.querySelectorAll('.swatch').forEach(function(x,i){x.classList.toggle('on',i===0);});
  draw();
 });
-var dragText=null;
+var dragText=null,dragField=null;
 canvas.addEventListener('pointerdown',function(e){
  if(state.side!=='front'||dragPhoto)return;
  var pt=canvasPoint(e);
+ for(var i=fieldBoxes.length-1;i>=0;i--){
+   var b=fieldBoxes[i];
+   if(pt.x>=b.x&&pt.x<=b.x+b.w&&pt.y>=b.y&&pt.y<=b.y+b.h){
+     var off=state.fieldPos[b.key];
+     dragField={key:b.key,startX:pt.x,startY:pt.y,ox:off.x,oy:off.y};
+     try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+     canvas.classList.add('text-drag');
+     e.preventDefault();
+     return;
+   }
+ }
  if(pt.x<620)return;
  dragText={startX:pt.x,startY:pt.y,textX:state.textX,textY:state.textY};
- canvas.setPointerCapture(e.pointerId);
+ try{canvas.setPointerCapture(e.pointerId);}catch(err){}
  canvas.classList.add('text-drag');
  e.preventDefault();
 });
 canvas.addEventListener('pointermove',function(e){
+ var pt;
+ if(dragField){
+   pt=canvasPoint(e);
+   var off=state.fieldPos[dragField.key];
+   off.x=Math.max(-620,Math.min(760,dragField.ox+(pt.x-dragField.startX)));
+   off.y=Math.max(-760,Math.min(820,dragField.oy+(pt.y-dragField.startY)));
+   draw();e.preventDefault();
+   return;
+ }
  if(!dragText)return;
- var pt=canvasPoint(e);
+ pt=canvasPoint(e);
  state.textX=dragText.textX+(pt.x-dragText.startX);
  state.textY=dragText.textY+(pt.y-dragText.startY);
  clampText();draw();e.preventDefault();
 });
-function endTextDrag(){dragText=null;canvas.classList.remove('text-drag');}
+function endTextDrag(){dragText=null;dragField=null;canvas.classList.remove('text-drag');}
 canvas.addEventListener('pointerup',endTextDrag);
 canvas.addEventListener('pointercancel',endTextDrag);
 var row=document.getElementById('designRow');
