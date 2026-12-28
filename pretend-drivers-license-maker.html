@@ -199,18 +199,18 @@ function drawFront(img){
  var left=[['FIRST NAME','firstName'],['LAST NAME','lastName'],['DATE OF BIRTH','dob'],['AGE','age'],['EYE COLOR','eyeColor'],['HAIR COLOR','hairColor']];
  var right=[['ID NUMBER','idNumber'],['FAVOURITE ANIMAL','animal'],['TOP SPEED','topSpeed'],['VEHICLE','vehicle'],['ADDRESS','address']];
  [left,right].forEach(function(col,ci){
-   var x=ci===0?648:1272,y=246;
+   var x=ci===0?640:1236,y=288;
    col.forEach(function(f){
-     halo(f[0],x,y+29,'800 29px Nunito,sans-serif','#007684',8);
+     halo(f[0],x,y+32,'800 32px Nunito,sans-serif','#007684',8);
      var v=String(state.vals[f[1]]||'');
      var words=v.split(' '),lines=[''],li=0;
-     ctx.font='800 50px Nunito,sans-serif';
+     ctx.font='800 56px Nunito,sans-serif';
      words.forEach(function(wd){
        var t=lines[li]?lines[li]+' '+wd:wd;
-       if(ctx.measureText(t).width>560&&lines[li]){li++;lines[li]=wd;}else lines[li]=t;
+       if(ctx.measureText(t).width>540&&lines[li]){li++;lines[li]=wd;}else lines[li]=t;
      });
-     lines.slice(0,2).forEach(function(ln,k){halo(ln,x,y+88+k*58,'800 50px Nunito,sans-serif','#181e40',10);});
-     y+=lines.length>1?206:148;
+     lines.slice(0,2).forEach(function(ln,k){halo(ln,x,y+94+k*64,'800 56px Nunito,sans-serif','#181e40',10);});
+     y+=lines.length>1?192:132;
    });
  });
  halo('just for fun',628,1192,'800 40px Nunito,sans-serif','#0a3e91',9);
