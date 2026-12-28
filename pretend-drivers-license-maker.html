@@ -27,7 +27,7 @@
 .maker-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);gap:28px;align-items:start}
 @media(max-width:900px){.maker-grid{grid-template-columns:1fr}}
 .card-stage{background:#fff;border:3px solid var(--ink);border-radius:26px;padding:18px;box-shadow:6px 6px 0 var(--sky)}
-.card-stage canvas{width:100%;height:auto;display:block;border-radius:14px}
+.card-stage canvas{width:100%;height:auto;display:block;border-radius:14px;touch-action:pan-y}
 .side-tabs{display:flex;gap:10px;margin:0 0 14px}
 .side-tabs button{flex:1;font-family:var(--display);font-size:17px;font-weight:700;padding:10px;border:3px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
 .side-tabs button.on{background:var(--yellow)}
@@ -50,6 +50,17 @@
 .photo-adjust label{font-weight:800;font-size:13.5px;color:var(--ink);display:block;margin-bottom:6px}
 .photo-adjust input[type=range]{width:100%;accent-color:var(--red);height:32px;cursor:pointer}
 .photo-adjust .zoom-row{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink)}
+.text-style{margin:14px 0 4px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px}
+.text-style h3{margin:0 0 10px;font-size:18px}
+.text-style label{font-weight:800;font-size:13.5px;color:var(--ink);display:block;margin:12px 0 6px}
+.text-style input[type=range]{width:100%;accent-color:var(--red);height:32px;cursor:pointer}
+.text-style input[type=color]{width:64px;height:42px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;cursor:pointer;padding:3px}
+.color-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.swatch{width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);cursor:pointer;padding:0}
+.swatch.on{outline:3px solid var(--red);outline-offset:2px}
+.pos-row{display:flex;gap:8px;flex-wrap:wrap}
+.pos-row button{font-family:var(--display);font-size:17px;font-weight:700;min-width:48px;padding:8px 12px;border:2.5px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.card-stage canvas.text-drag{cursor:move;touch-action:none}
 .photo-adjust button{margin-top:8px;font-family:var(--display);font-size:15px;font-weight:700;padding:8px 16px;border:2.5px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
 .designs{margin:34px 0 6px}
 .design-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
@@ -85,6 +96,24 @@
 <div class="zoom-row"><span aria-hidden="true">-</span><input id="photoZoom" type="range" min="100" max="300" value="100" step="1" aria-label="Photo zoom"><span aria-hidden="true">+</span></div>
 <p class="privacy-note">Drag the photo on the card to move it left, right, up or down.</p>
 <button id="photoReset" type="button">Reset photo position</button>
+</div>
+<div class="text-style">
+<h3>Text style</h3>
+<label>Text color</label>
+<div class="color-row" id="colorRow">
+<input id="textColor" type="color" value="#181e40" aria-label="Text color">
+</div>
+<label for="fontSize">Font size</label>
+<input id="fontSize" type="range" min="80" max="125" value="100" step="1" aria-label="Font size">
+<label>Text position</label>
+<div class="pos-row">
+<button type="button" data-move="-20,0" aria-label="Move text left">&#8592;</button>
+<button type="button" data-move="20,0" aria-label="Move text right">&#8594;</button>
+<button type="button" data-move="0,-16" aria-label="Move text up">&#8593;</button>
+<button type="button" data-move="0,16" aria-label="Move text down">&#8595;</button>
+<button type="button" id="textReset">Reset</button>
+</div>
+<p class="privacy-note">You can also drag the text on the card to move it.</p>
 </div>
 <p class="privacy-note">Your photo stays in your browser. It is never uploaded.</p>
 </div>
@@ -130,7 +159,7 @@ var fields=[
  ['topSpeed','Top Speed','5 mph'],['vehicle','Vehicle','Toy Car'],
  ['address','Address','1 Toy Street, Fun Town']
 ];
-var state={design:0,side:'front',photo:null,photoZoom:1,photoX:0,photoY:0,vals:{}};
+var state={design:0,side:'front',photo:null,photoZoom:1,photoX:0,photoY:0,textColor:'#181e40',fontScale:1,textX:0,textY:0,vals:{}};
 var PHOTO_FRAME={x:66,y:282,w:500,h:658};
 fields.forEach(function(f){state.vals[f[0]]=f[2];});
 var bgCache={};
@@ -198,18 +227,19 @@ function drawFront(img){
  ctx.fillText('YOUR PHOTO',px+pw2/2,py+ph-42);ctx.textAlign='left';
  var left=[['FIRST NAME','firstName'],['LAST NAME','lastName'],['DATE OF BIRTH','dob'],['AGE','age'],['EYE COLOR','eyeColor'],['HAIR COLOR','hairColor']];
  var right=[['ID NUMBER','idNumber'],['FAVOURITE ANIMAL','animal'],['TOP SPEED','topSpeed'],['VEHICLE','vehicle'],['ADDRESS','address']];
+ var fs=state.fontScale;
  [left,right].forEach(function(col,ci){
-   var x=ci===0?640:1236,y=288;
+   var x=(ci===0?640:1236)+state.textX,y=288+state.textY;
    col.forEach(function(f){
-     halo(f[0],x,y+32,'800 32px Nunito,sans-serif','#007684',8);
+     halo(f[0],x,y+32,'800 '+Math.round(32*fs)+'px Nunito,sans-serif','#007684',8);
      var v=String(state.vals[f[1]]||'');
      var words=v.split(' '),lines=[''],li=0;
-     ctx.font='800 56px Nunito,sans-serif';
+     ctx.font='800 '+Math.round(56*fs)+'px Nunito,sans-serif';
      words.forEach(function(wd){
        var t=lines[li]?lines[li]+' '+wd:wd;
        if(ctx.measureText(t).width>540&&lines[li]){li++;lines[li]=wd;}else lines[li]=t;
      });
-     lines.slice(0,2).forEach(function(ln,k){halo(ln,x,y+94+k*64,'800 56px Nunito,sans-serif','#181e40',10);});
+     lines.slice(0,2).forEach(function(ln,k){halo(ln,x,y+94+k*64,'800 '+Math.round(56*fs)+'px Nunito,sans-serif',state.textColor,10);});
      y+=lines.length>1?192:132;
    });
  });
@@ -315,6 +345,63 @@ canvas.addEventListener('pointermove',function(e){
 function endDrag(){dragPhoto=null;canvas.classList.remove('dragging');}
 canvas.addEventListener('pointerup',endDrag);
 canvas.addEventListener('pointercancel',endDrag);
+var swatches=['#181e40','#d32027','#0a3e91','#007684','#7b1fa2','#e65100','#1b7a43','#c2185b'];
+var colorRow=document.getElementById('colorRow');
+swatches.forEach(function(c){
+ var b=document.createElement('button');b.type='button';b.className='swatch'+(c===state.textColor?' on':'');
+ b.style.background=c;b.setAttribute('aria-label','Text color '+c);
+ b.addEventListener('click',function(){
+   state.textColor=c;document.getElementById('textColor').value=c;
+   colorRow.querySelectorAll('.swatch').forEach(function(x){x.classList.toggle('on',x===b);});
+   draw();
+ });
+ colorRow.appendChild(b);
+});
+document.getElementById('textColor').addEventListener('input',function(e){
+ state.textColor=e.target.value;
+ colorRow.querySelectorAll('.swatch').forEach(function(x){x.classList.remove('on');});
+ draw();
+});
+document.getElementById('fontSize').addEventListener('input',function(e){
+ state.fontScale=e.target.value/100;draw();
+});
+function clampText(){
+ state.textX=Math.max(-140,Math.min(180,state.textX));
+ state.textY=Math.max(-110,Math.min(110,state.textY));
+}
+document.querySelectorAll('[data-move]').forEach(function(b){
+ b.addEventListener('click',function(){
+   var d=b.getAttribute('data-move').split(',');
+   state.textX+=Number(d[0]);state.textY+=Number(d[1]);clampText();draw();
+ });
+});
+document.getElementById('textReset').addEventListener('click',function(){
+ state.textX=0;state.textY=0;state.fontScale=1;state.textColor='#181e40';
+ document.getElementById('fontSize').value=100;
+ document.getElementById('textColor').value='#181e40';
+ colorRow.querySelectorAll('.swatch').forEach(function(x,i){x.classList.toggle('on',i===0);});
+ draw();
+});
+var dragText=null;
+canvas.addEventListener('pointerdown',function(e){
+ if(state.side!=='front'||dragPhoto)return;
+ var pt=canvasPoint(e);
+ if(pt.x<620)return;
+ dragText={startX:pt.x,startY:pt.y,textX:state.textX,textY:state.textY};
+ canvas.setPointerCapture(e.pointerId);
+ canvas.classList.add('text-drag');
+ e.preventDefault();
+});
+canvas.addEventListener('pointermove',function(e){
+ if(!dragText)return;
+ var pt=canvasPoint(e);
+ state.textX=dragText.textX+(pt.x-dragText.startX);
+ state.textY=dragText.textY+(pt.y-dragText.startY);
+ clampText();draw();e.preventDefault();
+});
+function endTextDrag(){dragText=null;canvas.classList.remove('text-drag');}
+canvas.addEventListener('pointerup',endTextDrag);
+canvas.addEventListener('pointercancel',endTextDrag);
 var row=document.getElementById('designRow');
 designs.forEach(function(d,i){
  var b=document.createElement('button');b.type='button';
