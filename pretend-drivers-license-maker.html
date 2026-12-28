@@ -43,6 +43,14 @@
 .f-wide{grid-column:1/-1}
 .photo-btn{display:block;text-align:center;font-family:var(--display);font-size:17px;font-weight:700;padding:12px;border:3px dashed var(--ink);border-radius:16px;background:var(--sky-soft);color:var(--ink);cursor:pointer;margin:14px 0 4px}
 .privacy-note{font-size:13.5px;font-weight:700;color:var(--muted);margin:6px 0 0}
+.card-stage canvas.has-photo{cursor:grab;touch-action:none}
+.card-stage canvas.dragging{cursor:grabbing}
+.photo-adjust{margin:14px 0 4px;background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:14px}
+.photo-adjust[hidden]{display:none}
+.photo-adjust label{font-weight:800;font-size:13.5px;color:var(--ink);display:block;margin-bottom:6px}
+.photo-adjust input[type=range]{width:100%;accent-color:var(--red);height:32px;cursor:pointer}
+.photo-adjust .zoom-row{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--ink)}
+.photo-adjust button{margin-top:8px;font-family:var(--display);font-size:15px;font-weight:700;padding:8px 16px;border:2.5px solid var(--ink);border-radius:999px;background:var(--yellow);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
 .designs{margin:34px 0 6px}
 .design-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
 .design-btn{padding:0;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff;cursor:pointer;box-shadow:3px 3px 0 var(--ink);text-align:center}
@@ -72,6 +80,12 @@
 <div class="f-grid" id="fields"></div>
 <label class="photo-btn" for="photoInput">Add your photo</label>
 <input id="photoInput" type="file" accept="image/*" hidden>
+<div class="photo-adjust" id="photoAdjust" hidden>
+<label for="photoZoom">Photo zoom</label>
+<div class="zoom-row"><span aria-hidden="true">-</span><input id="photoZoom" type="range" min="100" max="300" value="100" step="1" aria-label="Photo zoom"><span aria-hidden="true">+</span></div>
+<p class="privacy-note">Drag the photo on the card to move it left, right, up or down.</p>
+<button id="photoReset" type="button">Reset photo position</button>
+</div>
 <p class="privacy-note">Your photo stays in your browser. It is never uploaded.</p>
 </div>
 </div>
@@ -82,7 +96,7 @@
 </main>
 <section class="maker-text">
 <h2>How does the pretend license maker work?</h2>
-<p>Choose one of the cartoon designs, then fill in the eleven fields: first name, last name, date of birth, age, eye color, hair color, address, ID number, favourite animal, top speed and vehicle. Add a photo of your little driver, flip the card to see the driving rules on the back, and download both sides as PNG files. Print them at 8.6 by 5.4 centimetres, glue front and back together or slip them into a clear card holder, and the pretend town has a new licensed toy car driver.</p>
+<p>Choose one of the cartoon designs, then fill in the eleven fields: first name, last name, date of birth, age, eye color, hair color, address, ID number, favourite animal, top speed and vehicle. Add a photo of your little driver, drag it inside the frame and use the zoom slider until the face sits just right, flip the card to see the driving rules on the back, and download both sides as PNG files. Print them at 8.6 by 5.4 centimetres, glue front and back together or slip them into a clear card holder, and the pretend town has a new licensed toy car driver.</p>
 <p>Every design is a bright cartoon made for children, with animals, toy cars and rainbows, and the back of every card is clearly marked pretend play, not a real license. This is a dressing up toy for dramatic play, birthday parties and classroom pretend corners, never an official document.</p>
 <h2>What else can my child drive with this card?</h2>
 <p>Pair the card with our <a href="pretend-drivers-license-printable">pretend drivers license printable</a> templates for every state and country, read <a href="what-to-put-on-a-kids-pretend-id-card">what to put on a kids pretend ID card</a> for more field ideas, and see <a href="how-to-laminate-printable-cards-at-home">how to laminate printable cards at home</a> so the card survives daily trips around the pretend town. Browse all <a href="kids-driving-license">kids driving license templates</a> when your driver is ready for a whole garage of cards.</p>
@@ -116,7 +130,8 @@ var fields=[
  ['topSpeed','Top Speed','5 mph'],['vehicle','Vehicle','Toy Car'],
  ['address','Address','1 Toy Street, Fun Town']
 ];
-var state={design:0,side:'front',photo:null,vals:{}};
+var state={design:0,side:'front',photo:null,photoZoom:1,photoX:0,photoY:0,vals:{}};
+var PHOTO_FRAME={x:66,y:282,w:500,h:658};
 fields.forEach(function(f){state.vals[f[0]]=f[2];});
 var bgCache={};
 function loadBg(i,cb){
@@ -155,8 +170,13 @@ function drawFront(img){
  ctx.strokeStyle='#ffc107';ctx.lineWidth=16;ctx.stroke();
  ctx.save();rr(px+30,py+30,pw2-60,ph-162,46);ctx.clip();
  if(state.photo){
-   var im=state.photo,s=Math.max((pw2-60)/im.width,(ph-162)/im.height);
-   ctx.drawImage(im,px+30+((pw2-60)-im.width*s)/2,py+30+((ph-162)-im.height*s)/2,im.width*s,im.height*s);
+   var im=state.photo,fw=pw2-60,fh=ph-162;
+   var s=Math.max(fw/im.width,fh/im.height)*state.photoZoom;
+   var dw=im.width*s,dh=im.height*s;
+   var maxX=Math.max(0,(dw-fw)/2),maxY=Math.max(0,(dh-fh)/2);
+   state.photoX=Math.max(-maxX,Math.min(maxX,state.photoX));
+   state.photoY=Math.max(-maxY,Math.min(maxY,state.photoY));
+   ctx.drawImage(im,px+30+(fw-dw)/2+state.photoX,py+30+(fh-dh)/2+state.photoY,dw,dh);
  }else{
    ctx.fillStyle='#b3e5fc';ctx.fillRect(px+30,py+30,pw2-60,ph-162);
    var cx=px+pw2/2,cy=py+320;
@@ -257,9 +277,44 @@ fields.forEach(function(f){
 document.getElementById('photoInput').addEventListener('change',function(e){
  var file=e.target.files&&e.target.files[0];if(!file)return;
  var url=URL.createObjectURL(file),im=new Image();
- im.onload=function(){state.photo=im;state.side='front';syncTabs();draw();};
+ im.onload=function(){state.photo=im;state.photoZoom=1;state.photoX=0;state.photoY=0;
+   document.getElementById('photoZoom').value=100;
+   document.getElementById('photoAdjust').hidden=false;
+   canvas.classList.add('has-photo');
+   state.side='front';syncTabs();draw();};
  im.src=url;
 });
+document.getElementById('photoZoom').addEventListener('input',function(e){
+ state.photoZoom=e.target.value/100;draw();
+});
+document.getElementById('photoReset').addEventListener('click',function(){
+ state.photoZoom=1;state.photoX=0;state.photoY=0;
+ document.getElementById('photoZoom').value=100;draw();
+});
+var dragPhoto=null;
+function canvasPoint(e){
+ var r=canvas.getBoundingClientRect();
+ return {x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height};
+}
+canvas.addEventListener('pointerdown',function(e){
+ if(!state.photo||state.side!=='front')return;
+ var pt=canvasPoint(e),f=PHOTO_FRAME;
+ if(pt.x<f.x||pt.x>f.x+f.w||pt.y<f.y||pt.y>f.y+f.h)return;
+ dragPhoto={startX:pt.x,startY:pt.y,photoX:state.photoX,photoY:state.photoY};
+ canvas.setPointerCapture(e.pointerId);
+ canvas.classList.add('dragging');
+ e.preventDefault();
+});
+canvas.addEventListener('pointermove',function(e){
+ if(!dragPhoto)return;
+ var pt=canvasPoint(e);
+ state.photoX=dragPhoto.photoX+(pt.x-dragPhoto.startX);
+ state.photoY=dragPhoto.photoY+(pt.y-dragPhoto.startY);
+ draw();e.preventDefault();
+});
+function endDrag(){dragPhoto=null;canvas.classList.remove('dragging');}
+canvas.addEventListener('pointerup',endDrag);
+canvas.addEventListener('pointercancel',endDrag);
 var row=document.getElementById('designRow');
 designs.forEach(function(d,i){
  var b=document.createElement('button');b.type='button';
